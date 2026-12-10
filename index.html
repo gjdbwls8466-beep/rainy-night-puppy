@@ -432,6 +432,7 @@
   }
   .copyright .c{font-family:var(--mono);font-weight:600;color:rgba(253,243,226,.42)}
   .copyright .sep{opacity:.55}
+
   /* 사이트 안내 링크 줄 (타이틀 하단) */
   .site-links{
     margin:2px 0 0;
@@ -449,6 +450,7 @@
   .site-links a:active{background:rgba(253,243,226,.09);color:#ffe4b8}
   .site-links .sep{color:rgba(253,243,226,.34);font-size:9px;padding:0 1px}
   .site-links .brk{flex:0 0 100%;height:0;margin:0;padding:0}
+
 
   /* result */
   .over-inner{
@@ -493,6 +495,34 @@
   .quote{
     text-align:center;font-size:11.5px;color:var(--cream-faint);
     margin:2px 0 0;line-height:1.5;
+  }
+
+  /* ---------- LANGUAGE SWITCH ---------- */
+  .lang{
+    display:inline-flex;align-items:center;flex:none;
+    padding:2px;border-radius:999px;
+    background:rgba(10,16,30,.62);
+    border:1px solid rgba(253,243,226,.18);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter:blur(8px);
+    pointer-events:auto;
+  }
+  .lang button{
+    height:22px;padding:0 9px;border-radius:999px;
+    font-family:var(--sans);font-size:10.5px;font-weight:700;
+    letter-spacing:.02em;line-height:1;color:var(--cream-faint);
+    transition:color .14s, background .14s, transform .1s;
+    white-space:nowrap;
+  }
+  .lang button.on{
+    background:linear-gradient(180deg,#ffd27a,#f2a728);
+    color:#3a2205;
+    box-shadow:0 3px 10px -5px rgba(255,170,60,.95);
+  }
+  .lang button:active{transform:scale(.95)}
+  .title-top{
+    align-self:stretch;display:flex;justify-content:flex-end;
+    margin:-4px 0 -2px;
   }
 
   @media (max-height:700px){
@@ -666,29 +696,29 @@
 
   <template id="howtoTpl">
     <div class="howto">
-      <div class="howto-title"><span>게임 방법</span></div>
+      <div class="howto-title"><span data-i18n="howto.title">게임 방법</span></div>
       <div class="rule">
         <span class="ric"><svg viewBox="0 0 34 24" aria-hidden="true" fill="none" stroke="#ffc45e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5 4.5 12l7 7"/><path d="M22.5 5l7 7-7 7"/><path d="M7 12h20" opacity=".35"/></svg></span>
-        <span class="rtxt"><b>좌우로 끌어서</b> 이동 <span class="mini">◀ ▶ 버튼도 돼요</span></span>
+        <span class="rtxt"><b data-i18n="howto.moveStrong">좌우로 끌어서</b> <span data-i18n="howto.moveRest">이동</span> <span class="mini" data-i18n="howto.moveMini">◀ ▶ 버튼도 돼요</span></span>
       </div>
       <div class="rule">
         <span class="ric duo">
           <svg class="i1" viewBox="0 0 58 54" aria-hidden="true"><g filter="url(#soft)"><rect x="5" y="30" width="48" height="19" rx="9.5" fill="#dfe3f0"/><rect x="9" y="19" width="40" height="16" rx="8" fill="url(#gTowel)"/><rect x="12" y="10" width="34" height="14" rx="7" fill="#fffdf8"/><circle cx="16" cy="11" r="4.6" fill="#fffdf8"/><circle cx="24" cy="9" r="5" fill="#fffdf8"/><circle cx="33" cy="9" r="4.8" fill="#fffdf8"/><circle cx="41" cy="11" r="4.4" fill="#fffdf8"/></g></svg>
           <svg class="i2" viewBox="0 0 54 42" aria-hidden="true"><g filter="url(#soft)" fill="url(#gBone)"><rect x="13" y="12" width="28" height="18" rx="8"/><circle cx="13" cy="12" r="8.5"/><circle cx="13" cy="30" r="8.5"/><circle cx="41" cy="12" r="8.5"/><circle cx="41" cy="30" r="8.5"/></g></svg>
         </span>
-        <span class="rtxt"><b>수건 +10</b> · <b>뼈다귀 +30</b> <span class="mini">받으면 활짝 웃고 짖어요</span></span>
+        <span class="rtxt"><b data-i18n="howto.itemTowel">수건 +10</b> · <b data-i18n="howto.itemBone">뼈다귀 +30</b> <span class="mini" data-i18n="howto.itemMini">받으면 활짝 웃고 짖어요</span></span>
       </div>
       <div class="rule">
         <span class="ric"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v6" stroke="#c98a10" stroke-width="2.4" stroke-linecap="round"/><path d="M6 21C6 12 12 7 20 7s14 5 14 14q-4.6 4.4-9.3 0-4.7 4.4-9.4 0Q10.6 25.4 6 21Z" fill="url(#gUmb)" stroke="#c98a10" stroke-width=".8" stroke-linejoin="round"/><path d="M20 21v11q0 3.6 3.6 3.6" fill="none" stroke="url(#gHandle)" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-        <span class="rtxt"><b>빗방울은 우산으로 막기 +2</b> <span class="mini">맞으면 하트 −1</span></span>
+        <span class="rtxt"><b data-i18n="howto.rainStrong">빗방울은 우산으로 막기 +2</b> <span class="mini" data-i18n="howto.rainMini">맞으면 하트 −1</span></span>
       </div>
       <div class="rule">
         <span class="ric"><svg viewBox="0 0 92 64" aria-hidden="true"><g filter="url(#soft)"><g fill="url(#gCloud)"><circle cx="24" cy="36" r="14"/><circle cx="46" cy="29" r="18"/><circle cx="66" cy="37" r="13"/><rect x="14" y="35" width="64" height="18" rx="9"/></g><path d="M48 26 36 44h8l-5 13 16-19h-9l8-12z" fill="#ffd84a" stroke="#fff3ad" stroke-width="1.2" stroke-linejoin="round"/></g></svg></span>
-        <span class="rtxt"><b>번개 구름에 닿으면 하트 −1</b> <span class="mini">우산으로 못 막아요</span></span>
+        <span class="rtxt"><b data-i18n="howto.cloudStrong">번개 구름에 닿으면 하트 −1</b> <span class="mini" data-i18n="howto.cloudMini">우산으로 못 막아요</span></span>
       </div>
       <div class="rule">
         <span class="ric heart"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C12 21 1.5 14 1.5 7.6A5.7 5.7 0 0 1 12 5.7A5.7 5.7 0 0 1 22.5 7.6C22.5 14 12 21 12 21Z" fill="url(#gHeart)"/><ellipse cx="7.2" cy="7.4" rx="2.3" ry="1.5" fill="#fff" opacity=".45" transform="rotate(-26 7.2 7.4)"/></svg></span>
-        <span class="rtxt"><b>하트 3개</b> <span class="mini">다 잃으면 산책 끝</span></span>
+        <span class="rtxt"><b data-i18n="howto.heartStrong">하트 3개</b> <span class="mini" data-i18n="howto.heartMini">다 잃으면 산책 끝</span></span>
       </div>
     </div>
   </template>
@@ -696,14 +726,18 @@
   <!-- HUD -->
   <header id="hud">
     <div class="hud-col">
-      <span class="lbl">점수</span>
+      <span class="lbl" data-i18n="hud.score">점수</span>
       <div class="score-row"><span id="score">0</span><span id="combo">x3</span></div>
       <span id="bestTop">최고 0</span>
     </div>
     <div class="hud-right">
       <div id="hearts"></div>
-      <button id="helpBtn" aria-label="게임 방법">?</button>
-      <button id="muteBtn" aria-label="소리 끄기">🔊</button>
+      <button id="helpBtn" aria-label="게임 방법" data-i18n-aria="aria.help">?</button>
+      <button id="muteBtn" aria-label="소리 끄기" data-i18n-aria="aria.mute">🔊</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
     </div>
   </header>
 
@@ -726,16 +760,16 @@
     <div id="toast"></div>
 
     <div id="pauseCard" hidden>
-      <h3>잠깐 쉬는 중</h3>
-      <p>다시 누르면 이어서 산책해요</p>
-      <button class="btn2 primary" id="resumeBtn" style="width:180px">계속하기</button>
+      <h3 data-i18n="pause.title">잠깐 쉬는 중</h3>
+      <p data-i18n="pause.sub">다시 누르면 이어서 산책해요</p>
+      <button class="btn2 primary" id="resumeBtn" style="width:180px" data-i18n="pause.btn">계속하기</button>
     </div>
 
     <div id="helpCard" hidden>
       <div class="help-inner">
-        <p class="help-lead">밤비 속 산책 요령</p>
+        <p class="help-lead" data-i18n="help.lead">밤비 속 산책 요령</p>
         <div id="helpHowto"></div>
-        <button class="btn2 primary" id="helpClose" style="width:220px">알겠어요</button>
+        <button class="btn2 primary" id="helpClose" style="width:220px" data-i18n="help.btn">알겠어요</button>
       </div>
     </div>
 
@@ -743,13 +777,13 @@
 
   <!-- CONTROLS -->
   <div id="controls">
-    <button class="pad" id="padLeft" aria-label="왼쪽으로">
+    <button class="pad" id="padLeft" aria-label="왼쪽으로" data-i18n-aria="aria.left">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg>
     </button>
-    <button class="pad" id="pauseBtn" aria-label="일시정지">
+    <button class="pad" id="pauseBtn" aria-label="일시정지" data-i18n-aria="aria.pause">
       <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1.6"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.6"/></svg>
     </button>
-    <button class="pad" id="padRight" aria-label="오른쪽으로">
+    <button class="pad" id="padRight" aria-label="오른쪽으로" data-i18n-aria="aria.right">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16 12l-6.5 7"/></svg>
     </button>
   </div>
@@ -760,17 +794,23 @@
       <div class="title-scrim"></div>
       <div class="title-inner">
         <div class="title-stack">
-        <div class="kicker">3D 클레이 스토리 · 미니게임 1화</div>
-        <h1>비 오는 밤,<br>우산 산책</h1>
-        <p class="tag">문 앞을 지키는 아기 강아지가 되어<br>밤비에 떨어진 것들을 받아 보세요.</p>
-        <div class="poster"><img src="puppy_cover.jpg" alt="노란 우산을 든 아기 강아지"></div>
-        <div class="howto-slot"></div>
-        <button id="startBtn" class="cta">우산 들고 나가기</button>
-        <div class="foot"><span>최고 <b id="titleBest">0</b>점</span><span class="dot">·</span><span><b id="titleGames">0</b>판 플레이</span></div>
+        <div class="title-top">
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="ko">한국어</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="kicker" data-i18n="title.kicker">3D 클레이 스토리 · 미니게임 1화</div>
+        <h1 data-i18n-html="title.h1">비 오는 밤,<br>우산 산책</h1>
+        <p class="tag" data-i18n-html="title.tag">문 앞을 지키는 아기 강아지가 되어<br>밤비에 떨어진 것들을 받아 보세요.</p>
+        <div class="poster"><img src="puppy_cover.jpg" alt="노란 우산을 든 아기 강아지" data-i18n-alt="title.alt"></div>
         <nav class="site-links" aria-label="사이트 안내">
           <a href="story.html">스토리</a><span class="sep">·</span><a href="guide.html">공략</a><span class="sep">·</span><a href="jump.html">2화 게임</a><span class="sep">·</span><a href="jump-story.html">2화 스토리</a><span class="sep">·</span><a href="jump-guide.html">2화 공략</a><span class="brk"></span><a href="about.html">소개</a><span class="sep">·</span><a href="privacy.html">개인정보처리방침</a>
         </nav>
-        <p class="copyright"><span class="c">©</span> 2026 비 오는 밤, 우산 산책<span class="sep"> · </span>All rights reserved.</p>
+        <div class="howto-slot"></div>
+        <button id="startBtn" class="cta" data-i18n="title.cta">우산 들고 나가기</button>
+        <div class="foot"><span id="footBest"></span><span class="dot">·</span><span id="footGames"></span></div>
+        <p class="copyright" data-i18n-html="copyright"><span class="c">©</span> 2026 비 오는 밤, 우산 산책<span class="sep"> · </span>All rights reserved.</p>
         </div>
       </div>
     </section>
@@ -781,23 +821,23 @@
       <div class="over-inner">
         <div class="card">
           <div class="mini" id="cardPuppy"></div>
-          <h2>오늘의 산책은 여기까지</h2>
-          <div class="bigscore"><b id="finalScore">0</b><span>점</span></div>
-          <div class="newbadge" id="newBadge" hidden>새 최고 기록!</div>
+          <h2 data-i18n="result.title">오늘의 산책은 여기까지</h2>
+          <div class="bigscore"><b id="finalScore">0</b><span data-i18n="result.unit">점</span></div>
+          <div class="newbadge" id="newBadge" hidden data-i18n="result.newBadge">새 최고 기록!</div>
           <div class="stats">
-            <div><span>최고 점수</span><b id="finalBest">0</b></div>
-            <div><span>최대 콤보</span><b id="finalCombo">0</b></div>
-            <div><span>주운 수건</span><b id="finalTowel">0</b></div>
+            <div><span data-i18n="result.best">최고 점수</span><b id="finalBest">0</b></div>
+            <div><span data-i18n="result.combo">최대 콤보</span><b id="finalCombo">0</b></div>
+            <div><span data-i18n="result.towel">주운 수건</span><b id="finalTowel">0</b></div>
           </div>
           <div class="row">
-            <button class="btn2 ghost" id="homeBtn">처음으로</button>
-            <button class="btn2 primary" id="againBtn">한 번 더</button>
+            <button class="btn2 ghost" id="homeBtn" data-i18n="result.home">처음으로</button>
+            <button class="btn2 primary" id="againBtn" data-i18n="result.again">한 번 더</button>
           </div>
           <p class="quote" id="quoteLine">비가 그치면 다시 만나요.</p>
           <nav class="site-links" aria-label="시리즈 안내">
             <a href="jump.html">2화 빗길 톡톡 점프</a><span class="sep">·</span><a href="story.html">스토리</a><span class="sep">·</span><a href="guide.html">공략</a>
           </nav>
-          <p class="copyright"><span class="c">©</span> 2026 비 오는 밤, 우산 산책<span class="sep"> · </span>All rights reserved.</p>
+          <p class="copyright" data-i18n-html="copyright"><span class="c">©</span> 2026 비 오는 밤, 우산 산책<span class="sep"> · </span>All rights reserved.</p>
         </div>
       </div>
     </section>
@@ -817,13 +857,113 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ============================ i18n ============================ */
+  var K_LANG = 'clay_puppy_lang';
+  var I18N = {
+    docTitle:       { ko: '비 오는 밤, 우산 산책', en: 'Rainy Night, Umbrella Walk' },
+    copyright:      {
+      ko: '<span class="c">©</span> 2026 비 오는 밤, 우산 산책<span class="sep"> · </span>All rights reserved.',
+      en: '<span class="c">©</span> 2026 Rainy Night, Umbrella Walk<span class="sep"> · </span>All rights reserved.'
+    },
+    'title.kicker': { ko: '3D 클레이 스토리 · 미니게임 1화', en: '3D Clay Story · Mini Game Ep. 1' },
+    'title.h1':     { ko: '비 오는 밤,<br>우산 산책', en: 'Rainy Night,<br>Umbrella Walk' },
+    'title.tag':    {
+      ko: '문 앞을 지키는 아기 강아지가 되어<br>밤비에 떨어진 것들을 받아 보세요.',
+      en: 'Be the little puppy minding the door<br>and catch what the night rain drops.'
+    },
+    'title.alt':    { ko: '노란 우산을 든 아기 강아지', en: 'A little puppy holding a yellow umbrella' },
+    'title.cta':    { ko: '우산 들고 나가기', en: 'Take the Umbrella' },
+    'hud.score':    { ko: '점수', en: 'SCORE' },
+    'hud.best':     { ko: '최고 {n}', en: 'BEST {n}' },
+    'hud.combo':    { ko: 'x{n} 콤보', en: 'x{n} COMBO' },
+    'foot.best':    { ko: '최고 <b>{n}</b>점', en: 'Best <b>{n}</b>' },
+    'foot.games':   { ko: '<b>{n}</b>판 플레이', en: '<b>{n}</b> plays' },
+    'howto.title':  { ko: '게임 방법', en: 'How to play' },
+    'howto.moveStrong': { ko: '좌우로 끌어서', en: 'Drag left or right' },
+    'howto.moveRest':   { ko: '이동', en: 'to move' },
+    'howto.moveMini':   { ko: '◀ ▶ 버튼도 돼요', en: '◀ ▶ buttons work too' },
+    'howto.itemTowel':  { ko: '수건 +10', en: 'Towel +10' },
+    'howto.itemBone':   { ko: '뼈다귀 +30', en: 'Bone +30' },
+    'howto.itemMini':   { ko: '받으면 활짝 웃고 짖어요', en: '— he grins and barks' },
+    'howto.rainStrong': { ko: '빗방울은 우산으로 막기 +2', en: 'Umbrella blocks rain +2' },
+    'howto.rainMini':   { ko: '맞으면 하트 −1', en: '— hits cost 1 heart' },
+    'howto.cloudStrong':{ ko: '번개 구름에 닿으면 하트 −1', en: 'Storm clouds cost −1 heart' },
+    'howto.cloudMini':  { ko: '우산으로 못 막아요', en: '— can’t block them' },
+    'howto.heartStrong':{ ko: '하트 3개', en: '3 hearts' },
+    'howto.heartMini':  { ko: '다 잃으면 산책 끝', en: '— lose them all and the walk ends' },
+    'pause.title':  { ko: '잠깐 쉬는 중', en: 'Taking a short break' },
+    'pause.sub':    { ko: '다시 누르면 이어서 산책해요', en: 'Tap again to keep walking' },
+    'pause.btn':    { ko: '계속하기', en: 'Resume' },
+    'help.lead':    { ko: '밤비 속 산책 요령', en: 'Tips for a night-rain walk' },
+    'help.btn':     { ko: '알겠어요', en: 'Got it' },
+    'result.title': { ko: '오늘의 산책은 여기까지', en: 'That’s tonight’s walk' },
+    'result.unit':  { ko: '점', en: 'pts' },
+    'result.newBadge': { ko: '새 최고 기록!', en: 'New best!' },
+    'result.best':  { ko: '최고 점수', en: 'Best score' },
+    'result.combo': { ko: '최대 콤보', en: 'Max combo' },
+    'result.towel': { ko: '주운 수건', en: 'Towels caught' },
+    'result.home':  { ko: '처음으로', en: 'Home' },
+    'result.again': { ko: '한 번 더', en: 'Play again' },
+    'quote.high':   { ko: '이 밤의 주인공은 바로 너야.', en: 'You’re the star of this night.' },
+    'quote.mid':    { ko: '우산 끝으로 밤비를 잘 밀어냈어요.', en: 'You fended off the night rain in style.' },
+    'quote.low':    { ko: '수건이 보송보송해졌어요.', en: 'Every towel came home warm and dry.' },
+    'quote.none':   { ko: '비가 그치면 다시 만나요.', en: 'See you when the rain lets up.' },
+    'toast.start':  { ko: '좌우로 움직여 수건과 뼈다귀를 받아요', en: 'Move left and right to catch towels and bones' },
+    'bark.one':     { ko: '멍!', en: 'Woof!' },
+    'bark.bone':    { ko: '멍멍!', en: 'Woof woof!' },
+    'float.deflect':{ ko: '튕!', en: 'Splash!' },
+    'float.zap':    { ko: '번쩍!', en: 'Zap!' },
+    'float.cold':   { ko: '차가워!', en: 'Brr!' },
+    'aria.help':    { ko: '게임 방법', en: 'How to play' },
+    'aria.mute':    { ko: '소리 끄기', en: 'Mute' },
+    'aria.muteOn':  { ko: '소리 켜기', en: 'Unmute' },
+    'aria.left':    { ko: '왼쪽으로', en: 'Move left' },
+    'aria.pause':   { ko: '일시정지', en: 'Pause' },
+    'aria.right':   { ko: '오른쪽으로', en: 'Move right' }
+  };
+  var lang = lsGet(K_LANG, 'ko') === 'en' ? 'en' : 'ko';
+
+  function t(key) {
+    var e = I18N[key];
+    if (!e) return '';
+    return e[lang] || e.ko || '';
+  }
+  function tn(key, n) { return t(key).replace('{n}', n); }
+
+  function applyLang(next) {
+    lang = next === 'en' ? 'en' : 'ko';
+    lsSet(K_LANG, lang);
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+
+    var els = document.querySelectorAll('[data-i18n]'), i;
+    for (i = 0; i < els.length; i++) els[i].textContent = t(els[i].getAttribute('data-i18n'));
+    els = document.querySelectorAll('[data-i18n-html]');
+    for (i = 0; i < els.length; i++) els[i].innerHTML = t(els[i].getAttribute('data-i18n-html'));
+    els = document.querySelectorAll('[data-i18n-alt]');
+    for (i = 0; i < els.length; i++) els[i].setAttribute('alt', t(els[i].getAttribute('data-i18n-alt')));
+    els = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < els.length; i++) els[i].setAttribute('aria-label', t(els[i].getAttribute('data-i18n-aria')));
+
+    var btns = document.querySelectorAll('.lang button');
+    for (i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lang') === lang;
+      if (on) btns[i].classList.add('on'); else btns[i].classList.remove('on');
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    if (barkWordEl) barkWordEl.textContent = t('bark.one');
+    renderBest(); renderCombo(); renderMute();
+    $('quoteLine').textContent = quoteText(S.score);
+  }
+
   /* ============================ elements ============================ */
   var stage = $('stage'), itemsEl = $('items'), fxEl = $('fx'), flashEl = $('flash');
   var puppyEl = $('puppy'), puppyTilt = $('puppyTilt');
   var scoreEl = $('score'), comboEl = $('combo'), heartsEl = $('hearts'), bestTopEl = $('bestTop');
   var muteBtn = $('muteBtn'), toastEl = $('toast');
   var titleScreen = $('titleScreen'), overScreen = $('overScreen'), pauseCard = $('pauseCard');
-  var titleBest = $('titleBest'), titleGames = $('titleGames');
+  var titleBest = $('footBest'), titleGames = $('footGames');
 
   // puppy svg into the stage and the result card
   var tpl = $('puppyTpl');
@@ -1155,7 +1295,7 @@
   var barkTimer = 0, hopTimer = 0;
   function barkPop(kind) {
     if (!barkEl) return;
-    if (barkWordEl) barkWordEl.textContent = kind === 'bone' ? '멍멍!' : '멍!';
+    if (barkWordEl) barkWordEl.textContent = kind === 'bone' ? t('bark.bone') : t('bark.one');
     barkEl.style.fontSize = Math.max(14, Math.round(27 * geo.sc)) + 'px';
     barkEl.classList.remove('on');
     void barkEl.offsetWidth;
@@ -1197,7 +1337,7 @@
   }
   function renderCombo() {
     if (S.combo >= 3) {
-      comboEl.textContent = 'x' + S.combo + ' 콤보';
+      comboEl.textContent = tn('hud.combo', S.combo);
       comboEl.classList.add('on');
     } else {
       comboEl.classList.remove('on');
@@ -1208,9 +1348,9 @@
     renderCombo();
   }
   function renderBest() {
-    bestTopEl.textContent = '최고 ' + S.best;
-    titleBest.textContent = S.best;
-    titleGames.textContent = S.games;
+    bestTopEl.textContent = tn('hud.best', S.best);
+    titleBest.innerHTML = tn('foot.best', S.best);
+    titleGames.innerHTML = tn('foot.games', S.games);
   }
 
   /* ============================ play ============================ */
@@ -1234,7 +1374,7 @@
 
   function deflect(it) {
     addScore(2);
-    floatText(it.x, it.y - 4, '튕!', 'deflect');
+    floatText(it.x, it.y - 4, t('float.deflect'), 'deflect');
     splash(it.x, it.y + 4, 7);
     umbrellaWob();
     sfx.deflect();
@@ -1249,7 +1389,7 @@
     void heartsEl.offsetWidth;
     heartsEl.classList.add('bump');
     shake();
-    floatText(it.x, it.y, kind === 'cloud' ? '번쩍!' : '차가워!', 'bad');
+    floatText(it.x, it.y, kind === 'cloud' ? t('float.zap') : t('float.cold'), 'bad');
     splash(it.x, it.y, 8);
     if (kind === 'cloud') { flash(); sfx.cloud(); } else { sfx.hurt(); }
     if (S.hearts <= 0) { gameOver(); return; }
@@ -1355,7 +1495,7 @@
     scoreEl.textContent = '0';
     renderCombo(); renderHearts(); renderBest();
     hide(titleScreen); hide(overScreen); hide(pauseCard); hide(helpCard);
-    showToast('좌우로 움직여 수건과 뼈다귀를 받아요', 2600);
+    showToast(t('toast.start'), 2600);
     S.last = 0;
     S.raf = requestAnimationFrame(frame);
     sfx.start();
@@ -1388,16 +1528,20 @@
     setTimeout(function () { showResult(isNew); }, 420);
   }
 
+  function quoteText(sc) {
+    return sc >= 300 ? t('quote.high')
+      : sc >= 150 ? t('quote.mid')
+      : sc >= 60 ? t('quote.low')
+      : t('quote.none');
+  }
+
   function showResult(isNew) {
     $('finalScore').textContent = S.score;
     $('finalBest').textContent = S.best;
     $('finalCombo').textContent = S.maxCombo;
     $('finalTowel').textContent = S.towel;
     $('newBadge').hidden = !isNew;
-    $('quoteLine').textContent = S.score >= 300 ? '이 밤의 주인공은 바로 너야.'
-      : S.score >= 150 ? '우산 끝으로 밤비를 잘 밀어냈어요.'
-      : S.score >= 60 ? '수건이 보송보송해졌어요.'
-      : '비가 그치면 다시 만나요.';
+    $('quoteLine').textContent = quoteText(S.score);
     show(overScreen);
     sfx.over();
   }
@@ -1486,6 +1630,17 @@
   $('againBtn').addEventListener('click', start);
   $('homeBtn').addEventListener('click', goHome);
 
+  /* language switch (title screen + play HUD) */
+  var langBtns = document.querySelectorAll('.lang button');
+  for (var li = 0; li < langBtns.length; li++) {
+    langBtns[li].addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var v = this.getAttribute('data-lang');
+      if (v !== lang) applyLang(v);
+    });
+  }
+
   window.addEventListener('keydown', function (e) {
     if (!helpCard.hidden) {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeHelp(); }
@@ -1511,7 +1666,7 @@
   /* ============================ mute ============================ */
   function renderMute() {
     muteBtn.textContent = S.muted ? '🔇' : '🔊';
-    muteBtn.setAttribute('aria-label', S.muted ? '소리 켜기' : '소리 끄기');
+    muteBtn.setAttribute('aria-label', S.muted ? t('aria.muteOn') : t('aria.mute'));
   }
   muteBtn.addEventListener('click', function () {
     S.muted = !S.muted;
@@ -1562,6 +1717,7 @@
     renderBest();
     renderHearts();
     renderCombo();
+    applyLang(lang);
     measure();
     requestAnimationFrame(measure);
     window.addEventListener('resize', measure);

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# 비 오는 밤, 우산 산책 — 무료 웹 미니게임
+# 게임, 스토리, 공략, 소개, 개인정보처리방침 모두 검색에 노출됩니다.
+Sitemap: https://gjdbwls8466-beep.github.io/rainy-night-puppy/sitemap.xml
